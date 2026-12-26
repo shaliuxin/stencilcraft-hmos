@@ -1,0 +1,11 @@
+{
+  "name": "entry",
+  "version": "0.0.41",
+  "description": "StencilCraft entry module",
+  "main": "",
+  "author": "",
+  "license": "MIT OR Apache-2.0",
+  "dependencies": {
+    "libstencilcraft.so": "file:./src/main/cpp/types/libnotcraft"
+  }
+}

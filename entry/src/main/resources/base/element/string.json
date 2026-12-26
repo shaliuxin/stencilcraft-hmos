@@ -1,0 +1,20 @@
+{
+  "string": [
+    {
+      "name": "module_description",
+      "value": "StencilCraft 切割制版应用"
+    },
+    {
+      "name": "module_desc",
+      "value": "cut preparation app"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "StencilCraft main ability"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "StencilCraft"
+    }
+  ]
+}

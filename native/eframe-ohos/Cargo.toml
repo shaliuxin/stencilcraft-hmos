@@ -1,0 +1,32 @@
+[package]
+name = "eframe"
+version = "0.37.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+publish = false
+description = "OHOS-only eframe shim for the StencilCraft HarmonyOS port: exposes the eframe API surface used by upstream without winit (which has no OpenHarmony backend)."
+
+[lib]
+path = "src/lib.rs"
+
+# Upstream requests these features; expose them as no-ops (windowing lives in ArkTS/XComponent).
+[features]
+default = []
+default_fonts = []
+wgpu = []
+accesskit = []
+clipboard = []
+persistence = []
+x11 = []
+wayland = []
+
+# egui / egui-wgpu must resolve to the exact same git rev as the adapter's [patch.crates-io].
+[dependencies]
+egui = { git = "https://github.com/storytold/egui.git", rev = "3825167ffcd80f99c1c72993f084d7cd86c50ba9", default-features = false, features = ["default_fonts"] }
+egui-wgpu = { git = "https://github.com/storytold/egui.git", rev = "3825167ffcd80f99c1c72993f084d7cd86c50ba9", default-features = false, features = ["capture"] }
+wgpu = { version = "=30.0.1", default-features = false, features = ["std", "wgsl", "gles"] }
+raw-window-handle = "0.6"
+serde = "1"
+serde_json = "1"
+
+[workspace]
